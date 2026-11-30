@@ -259,6 +259,165 @@ def summary(customer , *items, **details):
 summary("Sam", "Book", "Pen", Express=True, Gift=False)    
 
 
+# lambda 
+
+add = lambda x,y:x+y
+print(add(3,4))
+
+# map 
+
+numbers = [1,2,3,4]
+squared = list(map(lambda x: x**2, numbers))
+print(squared)
+
+
+# filter 
+
+nums = [0,1,2,3,4,5,6]
+mod = list(filter(lambda x: x%2 == 0, nums))
+print(mod)
+
+# sorting 
+
+letter = ["banana", "apple", "pie", "book", "zebra"]
+letter.sort()
+print(letter)
+
+sorted(letter, reverse=True)
+print(letter)
+
+# shallow vs deep copy 
+
+import copy
+
+original = [[1,2], [3,4]]
+
+shallow = copy.copy(original)
+shallow[0].append(99)
+
+print(original)
+print(shallow)
+
+deep = copy.deepcopy(original)
+deep[1].append(88)
+
+print(original)
+print(deep)
+
+# class Dog:
+#     species = "Cannis family"
+    
+#     def __init__(self,name,age):
+#         self.name = name
+#         self.age = age
+        
+        
+#     def bark(self):
+#         return f"{self.name} says woof !"    
+        
+
+# dog1 = Dog("pug", 10)
+# dog2 = Dog("bud", 5)
+
+# print(dog1.age)
+# print(dog2.species)
+# print(dog1.bark())
+
+
+# Inheritance 
+
+class Animal:
+    
+    def __init__(self,name):
+        self.name = name
+        
+     
+    def speak(self):
+        return f"{self.name} is sound"
+    
+     
+class Peacock(Animal):
+    def fetch(self):
+        return f"{self.name} is fetching ball"
+    
+    
+pea = Peacock("Buddy")
+print(pea.speak())    
+
+
+
+
+
+# polymorphism 
+
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        return f"{self.name} makes a sound."
+
+class Dog(Animal):
+    def speak(self):  # Same method name, different behavior
+        return f"{self.name} barks."
+
+class Cat(Animal):
+    def speak(self):  # Same method name, different behavior
+        return f"{self.name} meows."
+
+# One loop handles different object types identically
+animals = [Dog("Buddy"), Cat("Whiskers")]
+
+for animal in animals:
+    print(animal.speak())
+
+
+# Encapsulation 
+
+class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner          # Public
+        self.__balance = balance    # Private attribute
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+
+    def get_balance(self):          # Controlled read access
+        return self.__balance
+
+acc = BankAccount("Alex", 1000)
+acc.deposit(500)
+print(acc.get_balance())  # Output: 1500
+
+# print(acc.__balance)    # Raises AttributeError (blocked!)
+
+
+# Abstraction
+
+from abc import ABC, abstractmethod
+
+# Abstract Class (Blueprint)
+class Payment(ABC):
+    @abstractmethod
+    def pay(self, amount):
+        pass  # Child classes MUST implement this method
+
+# Concrete Class hiding the complex payment gateway logic
+class CreditCardPayment(Payment):
+    def pay(self, amount):
+        print(f"Processing ${amount} via Credit Card encryption...")
+
+class UPIPayment(Payment):
+    def pay(self, amount):
+        print(f"Processing ${amount} via UPI PIN verification...")
+
+# User only interacts with the simple .pay() interface
+payment = UPIPayment()
+payment.pay(250)  # Output: Processing $250 via UPI PIN verification...
+
+
+
 
 
     
