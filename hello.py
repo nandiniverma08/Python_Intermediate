@@ -419,6 +419,32 @@ payment.pay(250)  # Output: Processing $250 via UPI PIN verification...
 
 
 
+# Iterator and iterables 
+
+rows = ["name, age", "Alice, 25", "bob, 24"]
+it = iter(rows)
+next(it)
+
+for word in it:
+    print(word)
+    
+    
+
+# Generator 
+
+def generator():
+    yield "First"
+    yield "second"
+    yield "third"
+    
+my_gen = generator()
+print(next(my_gen)) 
+print(next(my_gen))
+        
+
+
+
+
 
     
     
