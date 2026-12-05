@@ -250,13 +250,13 @@ intro("alice")
 
 #*args
 
-def summary(customer , *items, **details):
-    print(f"Customer: {customer}")
-    print(f"tuple:  {items}")
-    print(f"dict : {details}")
+# def summary(customer , *items, **details):
+#     print(f"Customer: {customer}")
+#     print(f"tuple:  {items}")
+#     print(f"dict : {details}")
     
     
-summary("Sam", "Book", "Pen", Express=True, Gift=False)    
+# summary("Sam", "Book", "Pen", Express=True, Gift=False)    
 
 
 # lambda 
@@ -266,43 +266,43 @@ print(add(3,4))
 
 # map 
 
-numbers = [1,2,3,4]
-squared = list(map(lambda x: x**2, numbers))
-print(squared)
+# numbers = [1,2,3,4]
+# squared = list(map(lambda x: x**2, numbers))
+# print(squared)
 
 
 # filter 
 
-nums = [0,1,2,3,4,5,6]
-mod = list(filter(lambda x: x%2 == 0, nums))
-print(mod)
+# nums = [0,1,2,3,4,5,6]
+# mod = list(filter(lambda x: x%2 == 0, nums))
+# print(mod)
 
 # sorting 
 
-letter = ["banana", "apple", "pie", "book", "zebra"]
-letter.sort()
-print(letter)
+# letter = ["banana", "apple", "pie", "book", "zebra"]
+# letter.sort()
+# print(letter)
 
-sorted(letter, reverse=True)
-print(letter)
+# sorted(letter, reverse=True)
+# print(letter)
 
 # shallow vs deep copy 
 
 import copy
 
-original = [[1,2], [3,4]]
+# original = [[1,2], [3,4]]
 
-shallow = copy.copy(original)
-shallow[0].append(99)
+# shallow = copy.copy(original)
+# shallow[0].append(99)
 
-print(original)
-print(shallow)
+# print(original)
+# print(shallow)
 
-deep = copy.deepcopy(original)
-deep[1].append(88)
+# deep = copy.deepcopy(original)
+# deep[1].append(88)
 
-print(original)
-print(deep)
+# print(original)
+# print(deep)
 
 # class Dog:
 #     species = "Cannis family"
@@ -326,23 +326,23 @@ print(deep)
 
 # Inheritance 
 
-class Animal:
+# class Animal:
     
-    def __init__(self,name):
-        self.name = name
+#     def __init__(self,name):
+#         self.name = name
         
      
-    def speak(self):
-        return f"{self.name} is sound"
+#     def speak(self):
+#         return f"{self.name} is sound"
     
      
-class Peacock(Animal):
-    def fetch(self):
-        return f"{self.name} is fetching ball"
+# class Peacock(Animal):
+#     def fetch(self):
+#         return f"{self.name} is fetching ball"
     
     
-pea = Peacock("Buddy")
-print(pea.speak())    
+# pea = Peacock("Buddy")
+# print(pea.speak())    
 
 
 
@@ -350,45 +350,45 @@ print(pea.speak())
 
 # polymorphism 
 
-class Animal:
-    def __init__(self, name):
-        self.name = name
+# class Animal:
+#     def __init__(self, name):
+#         self.name = name
 
-    def speak(self):
-        return f"{self.name} makes a sound."
+#     def speak(self):
+#         return f"{self.name} makes a sound."
 
-class Dog(Animal):
-    def speak(self):  # Same method name, different behavior
-        return f"{self.name} barks."
+# class Dog(Animal):
+#     def speak(self):  # Same method name, different behavior
+#         return f"{self.name} barks."
 
-class Cat(Animal):
-    def speak(self):  # Same method name, different behavior
-        return f"{self.name} meows."
+# class Cat(Animal):
+#     def speak(self):  # Same method name, different behavior
+#         return f"{self.name} meows."
 
-# One loop handles different object types identically
-animals = [Dog("Buddy"), Cat("Whiskers")]
+# # One loop handles different object types identically
+# animals = [Dog("Buddy"), Cat("Whiskers")]
 
-for animal in animals:
-    print(animal.speak())
+# for animal in animals:
+#     print(animal.speak())
 
 
 # Encapsulation 
 
-class BankAccount:
-    def __init__(self, owner, balance):
-        self.owner = owner          # Public
-        self.__balance = balance    # Private attribute
+# class BankAccount:
+#     def __init__(self, owner, balance):
+#         self.owner = owner          # Public
+#         self.__balance = balance    # Private attribute
 
-    def deposit(self, amount):
-        if amount > 0:
-            self.__balance += amount
+#     def deposit(self, amount):
+#         if amount > 0:
+#             self.__balance += amount
 
-    def get_balance(self):          # Controlled read access
-        return self.__balance
+#     def get_balance(self):          # Controlled read access
+#         return self.__balance
 
-acc = BankAccount("Alex", 1000)
-acc.deposit(500)
-print(acc.get_balance())  # Output: 1500
+# acc = BankAccount("Alex", 1000)
+# acc.deposit(500)
+# print(acc.get_balance())  # Output: 1500
 
 # print(acc.__balance)    # Raises AttributeError (blocked!)
 
@@ -398,49 +398,243 @@ print(acc.get_balance())  # Output: 1500
 from abc import ABC, abstractmethod
 
 # Abstract Class (Blueprint)
-class Payment(ABC):
-    @abstractmethod
-    def pay(self, amount):
-        pass  # Child classes MUST implement this method
+# class Payment(ABC):
+#     @abstractmethod
+#     def pay(self, amount):
+#         pass  # Child classes MUST implement this method
 
-# Concrete Class hiding the complex payment gateway logic
-class CreditCardPayment(Payment):
-    def pay(self, amount):
-        print(f"Processing ${amount} via Credit Card encryption...")
+# # Concrete Class hiding the complex payment gateway logic
+# class CreditCardPayment(Payment):
+#     def pay(self, amount):
+#         print(f"Processing ${amount} via Credit Card encryption...")
 
-class UPIPayment(Payment):
-    def pay(self, amount):
-        print(f"Processing ${amount} via UPI PIN verification...")
+# class UPIPayment(Payment):
+#     def pay(self, amount):
+#         print(f"Processing ${amount} via UPI PIN verification...")
 
-# User only interacts with the simple .pay() interface
-payment = UPIPayment()
-payment.pay(250)  # Output: Processing $250 via UPI PIN verification...
+# # User only interacts with the simple .pay() interface
+# payment = UPIPayment()
+# payment.pay(250)  # Output: Processing $250 via UPI PIN verification...
 
 
 
 
 # Iterator and iterables 
 
-rows = ["name, age", "Alice, 25", "bob, 24"]
-it = iter(rows)
-next(it)
+# rows = ["name, age", "Alice, 25", "bob, 24"]
+# it = iter(rows)
+# next(it)
 
-for word in it:
-    print(word)
+# for word in it:
+#     print(word)
     
     
 
 # Generator 
 
-def generator():
-    yield "First"
-    yield "second"
-    yield "third"
+# def generator():
+#     yield "First"
+#     yield "second"
+#     yield "third"
     
-my_gen = generator()
-print(next(my_gen)) 
-print(next(my_gen))
+# my_gen = generator()
+# print(next(my_gen)) 
+# print(next(my_gen))
+
+
+# decorator 
+
+def my_decorator(func):
+    def wrapper():
+        print("before")
+        func()
+        print("after")
+    return wrapper
+    
         
+        
+@my_decorator
+def say_Hello():
+    print("hello")
+    
+say_Hello()
+
+
+# Context managers (with)
+
+# without with 
+file = open("text.txt", "w")
+file.write("hello python")
+file.close()
+print("file closed manually")
+
+# with with 
+# with open("text.txt", "w") as file:
+#     file.write("hello with context manager")
+    
+# print("file close with with")
+
+
+with open("text.txt", "r") as file:
+    content = file.read()
+    print("read contents" , content)
+    
+    
+    
+# Closure     
+
+def outer():
+    message = "brooooooo"
+    def inner():
+        print(message)
+    
+    return inner
+        
+
+my_f = outer()
+
+my_f()
+        
+        
+        
+def add(a,b):
+    sum = a+b
+    def ans():
+        print(sum)
+    
+    return ans
+
+ansfinal = add(6,5)
+
+ansfinal() 
+
+
+# Regex 
+import re
+
+text = "my age is 25, bro agr is 43"
+result = re.search(r"\d" , text)
+res = re.search(r"\d+" , text)
+age = re.findall(r"\d+" , text)
+print(result.group()) # single digit
+print(res.group()) # multiple digit
+print(age)
+
+txt = "hello 56 python 32"
+
+pattern = re.sub(r"\d+" , "*", txt)
+print(pattern)
+
+sentence = "apple,banana,grape"
+sen = re.split(r"[,;]", sentence)
+print(sen)
+
+
+email = "nandini818@gmail.com"
+
+pat = r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+if re.match(pat, email):
+    print("valid email")
+else:
+    print("invalid")
+    
+    
+# Multithreading 
+import threading 
+import time
+
+# without arguement 
+
+# def task():
+#     print("Task 1 started")
+#     time.sleep(2)
+#     print("Task 2 now")
+
+# t1 = threading.Thread(target=task)
+# t1.start()
+
+# with arguement 
+
+# def task2(name):
+#     print(f"{name} started")
+#     time.sleep(2)
+#     print(f"{name} completed")
+
+# thr = threading.Thread(target=task2, args=("Task1",))
+# thr2 = threading.Thread(target=task2, args=("Task2",))
+
+# thr.start()
+# thr2.start()
+
+# thr.join()
+# thr2.join()
+# print("all completed !!!!")
+
+
+
+# Multiprocessing 
+
+import multiprocessing
+import time
+
+# def process(name):
+#     print(f"{name} started !!!!!!!")
+#     time.sleep(2)
+#     print(f"{name} completed !!!!!!")
+    
+# if __name__ == "__main__":
+#     pro1 = multiprocessing.Process(target=process, args=("Task 1",))
+#     pro2 = multiprocessing.Process(target=process, args=("Task 2",))
+    
+#     pro1.start()
+#     pro2.start()
+    
+#     pro1.join()
+#     pro2.join()
+
+#     print("All tasks completed")
+
+
+# Async Await 
+import asyncio
+
+# async def call():
+#     print("task started")
+#     await asyncio.sleep(2)
+#     print("task completed")
+
+# asyncio.run(call())
+
+
+# for multiple task 
+
+async def calling(name):
+    print(f"{name} started")
+    await asyncio.sleep(4)
+    print(f"{name} done !!!!")
+    
+async def main():
+    await asyncio.gather(
+        calling("task1"),
+        calling("task2")
+    )
+    
+
+
+asyncio.run(main())    
+    
+    
+
+
+
+    
+    
+    
+
+    
+
+
+    
 
 
 
