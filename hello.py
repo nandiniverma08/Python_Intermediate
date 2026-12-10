@@ -618,8 +618,6 @@ async def main():
         calling("task1"),
         calling("task2")
     )
-    
-
 
 asyncio.run(main())    
     
