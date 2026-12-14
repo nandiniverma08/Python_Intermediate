@@ -608,18 +608,81 @@ import asyncio
 
 # for multiple task 
 
-async def calling(name):
-    print(f"{name} started")
-    await asyncio.sleep(4)
-    print(f"{name} done !!!!")
+# async def calling(name):
+#     print(f"{name} started")
+#     await asyncio.sleep(4)
+#     print(f"{name} done !!!!")
     
-async def main():
-    await asyncio.gather(
-        calling("task1"),
-        calling("task2")
-    )
+# async def main():
+#     await asyncio.gather(
+#         calling("task1"),
+#         calling("task2")
+#     )
 
-asyncio.run(main())    
+# asyncio.run(main())    
+
+# Json & API 
+
+import json
+
+user = {
+    "name": "nandini",
+    "course": "pyhton",
+    "age" : 25,
+    "subject": ["java","python","sql"]
+}
+
+# conversion from python dict to json object
+json_data = json.dumps(user)
+print(json_data)
+print(type(json_data))
+
+
+# conversion back from json object to python dict 
+backtoDict = json.loads(json_data)
+print(backtoDict)
+print(type(backtoDict))
+
+
+student = {
+    "name": "Nandini",
+    "course": "Python",
+    "marks": 92,
+    "skills": ["Java", "Python", "SQL"]
+}
+
+# Convert dictionary into JSON string
+json_string = json.dumps(student, indent=4)
+
+print(json_string)
+
+# Convert JSON string back into dictionary
+data = json.loads(json_string)
+
+print(data["name"])
+print(data["skills"])
+
+
+# to write json content in file 
+
+emp = {
+    "name": "Nandini",
+    "age": 25,
+    "skills": ["Java", "Python", "SQL"]
+}
+
+with open("student.json", "w") as file:
+    json.dump(emp, file, indent=4)
+    
+    
+
+# reading json from file 
+
+with open("student.json", "r") as file:
+    emp = json.load(file)
+    
+print(emp)
+
     
     
 
