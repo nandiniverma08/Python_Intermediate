@@ -1,6 +1,8 @@
 
 from fastapi import FastAPI
 from pydantic import BaseModel
+# consume api 
+import requests
 
 app = FastAPI()
 
@@ -95,5 +97,5 @@ def update_user(user_id: int, updateUser : updateUser):
     return{
             "message" : "user not found"
     }
-        
+    
     
